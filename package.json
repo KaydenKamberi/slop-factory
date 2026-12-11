@@ -1,0 +1,25 @@
+{
+  "name": "slop-factory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Slop Factory HQ: District 1 idea factory (Roblox trend scan)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node src/scripts/check-connection.js",
+    "tables:check": "node src/scripts/check-tables.js",
+    "collect": "node src/scripts/collect.js",
+    "trends": "node src/scripts/detect-trends.js",
+    "tiktok:probe": "node src/collector/tiktok-probe.js",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}

@@ -1,0 +1,71 @@
+# At home: what Kayden needs to do
+
+Checkpoints 2–5 are written and pass 28 offline tests. They haven't touched your real
+Supabase or Roblox yet, because that needs checkpoint 1 done on your computer.
+This should take about 20–30 minutes. Everything here is free.
+
+## Checkpoint 1: set up external tools
+
+You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
+
+1. **Install Git.** Get it from git-scm.com, then click through the installer with the default options.
+2. **Install Node.js (LTS).** Get the LTS version from nodejs.org. Check it worked by typing `node -v` in PowerShell
+   (it should say v20 or higher).
+3. **Clone the repo.** In PowerShell, go to wherever you keep projects and run:
+   ```powershell
+   git clone https://github.com/KaydenKamberi/slop-factory
+   cd slop-factory
+   npm install
+   npm test
+   ```
+   `npm test` should end with `# pass 28` and `# fail 0`. If it does, the code arrived safely.
+4. **Make the Supabase project.** On supabase.com, create a new project called `slop-factory`
+   on your existing account, on the free plan. Save the database password somewhere safe.
+   - Heads-up: the free plan allows 2 active projects. If you already have 2, pause one
+     first or tell Claude. Don't upgrade.
+5. **Create the tables.** In the Supabase project, open **SQL Editor**, then **New query**. Paste in the whole
+   of `supabase/migrations/0001_idea_factory.sql` from the repo and press **Run**.
+   It should say "Success. No rows returned". It's safe to run again if you're unsure.
+6. **Copy the keys.** Go to **Project Settings**, then **API** (or **API Keys**) and copy:
+   - the **Project URL**
+   - the **service_role** key (newer projects call it the **secret** key, starting `sb_secret_`).
+     This key gets past all security, so keep it private and never paste it into chats or GitHub.
+7. **Make the `.env` file.** In the repo folder:
+   ```powershell
+   copy .env.example .env
+   notepad .env
+   ```
+   Fill in `SUPABASE_URL=` and `SUPABASE_SERVICE_KEY=`, then save. `.gitignore` already keeps it
+   out of GitHub.
+8. **Install Claude Code** and sign in with your Pro account. In PowerShell, run
+   `echo $env:ANTHROPIC_API_KEY`. It should print nothing. If it prints a key, remove it
+   (Windows: Settings, then Environment Variables), or Claude Code would bill the API instead of Pro.
+9. **Hand back to Claude.** Open Claude Code in the `slop-factory` folder and say:
+   > checkpoint 1 done. Checkpoints 2–5 were built ahead offline; read docs/checkpoints.md and run the live checks.
+
+## What Claude Code will do next (you just watch)
+
+| Step | Command | What "good" looks like |
+|---|---|---|
+| Checkpoint 2 live | `npm run check` | ✅ wrote, read and deleted a test row |
+| Checkpoint 3 live | `npm run tables:check` | ✅ for all 6 tables |
+| Checkpoint 4 live | `npm run collect` | A few hundred games saved, plus a top-5 list with links |
+| Checkpoint 4 live | `npm run tiktok:probe` | Either works, or says "Roblox data only" (the PRD's plan B) |
+| Checkpoint 5 live | `npm run trends` | Top games now; "rising" needs a 2nd collect about 24h later |
+
+**One thing only you can do:** after `npm run collect`, open 2–3 of the printed roblox.com
+links and check the player counts are roughly the same (they change by the minute, so
+close is fine). That's the checkpoint 4 spot-check.
+
+Then Claude builds checkpoint 6 (the daily scan command) and stops at **checkpoint 7**,
+where you run the daily scan by hand for a few days and say whether the notes make sense.
+
+## Things to watch for
+- **Roblox may have renamed its charts.** The collector reports any it couldn't find and
+  carries on. If it gets zero games, it saves details to `data/debug/` for Claude to fix.
+- **Run the scan around the same time each day.** Player counts swing a lot between
+  morning and evening, so same-time comparisons are fairest.
+- **Supabase pauses free projects after a week without use.** The daily scan will keep it
+  awake once it's running. If it pauses before then, click Restore in Supabase.
+- **Costs: none so far.** GitHub, Supabase free, Node, Roblox's public data and Claude Pro
+  are all already covered.
