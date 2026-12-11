@@ -1,3 +1,5 @@
+import { pathToFileURL } from 'node:url';
+
 // Checkpoint 4: `npm run tiktok:probe` tests whether TikTok trend data can be read
 // automatically, for free, without logging in. It only reads public pages and changes
 // nothing. If every probe fails, the daily scan starts with Roblox data only (per the PRD).
@@ -32,7 +34,7 @@ export async function runProbes({ fetchFn = fetch } = {}) {
   return { results, anyUsable: results.some((r) => r.usable) };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { results, anyUsable } = await runProbes();
   for (const r of results) {
     const how = r.error ? `error: ${r.error}` : `HTTP ${r.status}, ${r.bytes} bytes`;

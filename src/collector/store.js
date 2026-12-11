@@ -2,9 +2,10 @@
 // always written too, so a run is never lost if the database is unreachable.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { snapshotToRows, rowsToSnapshots } from './roblox.js';
 
-export const LOCAL_DIR = new URL('../../data/snapshots/', import.meta.url).pathname;
+export const LOCAL_DIR = fileURLToPath(new URL('../../data/snapshots/', import.meta.url));
 
 export function saveLocal(snapshot, dir = LOCAL_DIR) {
   mkdirSync(dir, { recursive: true });
