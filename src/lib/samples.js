@@ -40,6 +40,13 @@ export function sampleRows() {
       complexity: 'Low',
       evidence: [{ signal: 'TEST' }],
     },
+    weekly_reports: {
+      week_of: '1999-01-04',
+      summary: 'TEST report',
+      big_games: [{ name: 'TEST', avgPlaying: 1000 }],
+      mechanics: [{ mechanic: 'fishing', risingDays: 3 }],
+      days_used: 5,
+    },
     handoffs: {
       game: 'TEST game',
       stage: 'idea',

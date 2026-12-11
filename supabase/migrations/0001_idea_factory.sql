@@ -81,6 +81,18 @@ create table if not exists briefs (
 );
 create index if not exists briefs_status on briefs (status, week_of desc);
 
+-- The weekly report beside the briefs: the "big games worth a look" section and the
+-- week's mechanic picture, for Kayden's own (non-slop) game ideas.
+create table if not exists weekly_reports (
+  id          bigint generated always as identity primary key,
+  week_of     date not null unique,
+  summary     text not null,
+  big_games   jsonb not null default '[]',
+  mechanics   jsonb not null default '[]',
+  days_used   integer not null default 0 check (days_used >= 0),
+  created_at  timestamptz not null default now()
+);
+
 -- Handoff records: how one factory passes work to the next.
 create table if not exists handoffs (
   id                 uuid primary key default gen_random_uuid(),
@@ -104,4 +116,5 @@ alter table game_snapshots      enable row level security;
 alter table daily_notes         enable row level security;
 alter table trending_mechanics  enable row level security;
 alter table briefs              enable row level security;
+alter table weekly_reports      enable row level security;
 alter table handoffs            enable row level security;
