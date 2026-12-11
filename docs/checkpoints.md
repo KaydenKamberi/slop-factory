@@ -7,7 +7,7 @@
 | 3 | Supabase tables | Claude | Built and tested offline; live check waiting on checkpoint 1 |
 | 4 | Roblox data collector | Claude | Built and tested offline; live run waiting on checkpoint 1 |
 | 5 | Trend detector | Claude | Built and tested offline with fake data |
-| 6 | Daily scan command | Claude | Not started |
+| 6 | Daily scan command | Claude | Built and tested offline; live run waiting on checkpoint 1 |
 | 7 | Review the first daily scans | Kayden | Not started |
 | 8 | Weekly brief writer | Claude | Not started |
 | 9 | Review the first weekly briefs | Kayden | Not started |
@@ -53,4 +53,18 @@ pets, merging, obby, tycoon and more) and counts which mechanics are spreading.
 Tested: fed fake rising and falling data over 3 days; it flagged exactly the right
 games, ignored tiny and small-gain games, and counted fishing as the spreading mechanic.
 
-Test totals: 28 offline tests, all passing (`npm test`).
+### 2026-12-11: checkpoint 6 built ahead
+**6. Daily scan command**: `npm run scan` collects a snapshot, detects trends against
+the last 14 days, checks whether TikTok is readable, saves mechanic counts, and writes
+one `daily_notes` row per day (dated in San Diego time; a second run the same day
+replaces it). The note has a short summary (rising games, falling count, spreading
+mechanics, biggest game overall, sources) plus the full top games, rising games with
+evidence and links, and mechanic counts. A local copy goes to `data/notes/`.
+Tested: full run with a fake collector and in-memory store; first-ever scan; TikTok
+probe on, off and broken; zero games stops before writing; the evening UTC date
+rollover; and the note inserted into the real `daily_notes` table (re-run replaces it).
+
+PRD check (shop module added to the template depot on Dec 11): no changes needed to
+checkpoints 2–6. It applies when the depot is built.
+
+Test totals: 36 offline tests, all passing (`npm test`).

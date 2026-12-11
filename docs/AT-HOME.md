@@ -1,6 +1,6 @@
 # At home: what Kayden needs to do
 
-Checkpoints 2–5 are written and pass 28 offline tests. They haven't touched your real
+Checkpoints 2–6 are written and pass 36 offline tests. They haven't touched your real
 Supabase or Roblox yet, because that needs checkpoint 1 done on your computer.
 This should take about 20–30 minutes. Everything here is free.
 
@@ -18,7 +18,7 @@ You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
    npm install
    npm test
    ```
-   `npm test` should end with `# pass 28` and `# fail 0`. If it does, the code arrived safely.
+   `npm test` should end with `# pass 36` and `# fail 0`. If it does, the code arrived safely.
 4. **Make the Supabase project.** On supabase.com, create a new project called `slop-factory`
    on your existing account, on the free plan. Save the database password somewhere safe.
    - Heads-up: the free plan allows 2 active projects. If you already have 2, pause one
@@ -41,7 +41,7 @@ You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
    `echo $env:ANTHROPIC_API_KEY`. It should print nothing. If it prints a key, remove it
    (Windows: Settings, then Environment Variables), or Claude Code would bill the API instead of Pro.
 9. **Hand back to Claude.** Open Claude Code in the `slop-factory` folder and say:
-   > checkpoint 1 done. Checkpoints 2–5 were built ahead offline; read docs/checkpoints.md and run the live checks.
+   > checkpoint 1 done. Checkpoints 2–6 were built ahead offline; read docs/checkpoints.md and run the live checks.
 
 ## What Claude Code will do next (you just watch)
 
@@ -52,13 +52,22 @@ You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
 | Checkpoint 4 live | `npm run collect` | A few hundred games saved, plus a top-5 list with links |
 | Checkpoint 4 live | `npm run tiktok:probe` | Either works, or says "Roblox data only" (the PRD's plan B) |
 | Checkpoint 5 live | `npm run trends` | Top games now; "rising" needs a 2nd collect about 24h later |
+| Checkpoint 6 live | `npm run scan` | A short daily note printed and saved to `daily_notes` |
 
 **One thing only you can do:** after `npm run collect`, open 2–3 of the printed roblox.com
 links and check the player counts are roughly the same (they change by the minute, so
 close is fine). That's the checkpoint 4 spot-check.
 
-Then Claude builds checkpoint 6 (the daily scan command) and stops at **checkpoint 7**,
-where you run the daily scan by hand for a few days and say whether the notes make sense.
+Checkpoint 6 (the daily scan) is already built too, so after these checks Claude stops at
+**checkpoint 7**, which is yours.
+
+## Checkpoint 7: review the first daily scans (you)
+
+1. Run `npm run scan` once a day, by hand, for 3–5 days. Try to run it at about the same time each day.
+   The first day only lists the top games. "Rising" starts from day 2.
+2. Read each note (it prints in the terminal; it's also saved in Supabase under `daily_notes`).
+3. Then tell Claude Code what's **useful**, what's **wrong** (a game marked rising that isn't, or
+   a game tagged with the wrong mechanic), and what's **missing**. Claude tunes the rules from that.
 
 ## Things to watch for
 - **Roblox may have renamed its charts.** The collector reports any it couldn't find and

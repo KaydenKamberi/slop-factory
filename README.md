@@ -18,6 +18,7 @@ npm run check             # Supabase connection
 npm run tables:check      # every table works
 npm run collect           # pull a Roblox snapshot
 npm run trends            # what's rising (needs 2+ snapshots about a day apart)
+npm run scan              # the daily scan: all of the above + the daily note
 ```
 
 Database tables live in `supabase/migrations/0001_idea_factory.sql`. Paste it into the

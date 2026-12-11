@@ -35,6 +35,7 @@ source of truth: https://claude.ai/artifact/UMnPYbvAYPmei6avbcwxLU
 | `npm run tables:check` | Inserts, reads and deletes a sample row in every table |
 | `npm run collect` | Pulls top and rising Roblox games and saves a snapshot |
 | `npm run trends` | Compares snapshots and reports rising games and spreading mechanics |
+| `npm run scan` | The daily scan: collect, detect trends, write the daily note (`--no-db` for local only) |
 | `npm run tiktok:probe` | Tests whether TikTok trend data can be read automatically |
 | `npm test` | Runs the offline tests (no accounts needed) |
 

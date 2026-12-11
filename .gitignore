@@ -8,6 +8,7 @@ node_modules/
 
 # Local run output (snapshots also live in Supabase)
 data/snapshots/*.json
+data/notes/
 data/debug/
 
 # OS / editor junk
