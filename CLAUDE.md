@@ -36,6 +36,9 @@ source of truth: https://claude.ai/artifact/UMnPYbvAYPmei6avbcwxLU
 | `npm run collect` | Pulls top and rising Roblox games and saves a snapshot |
 | `npm run trends` | Compares snapshots and reports rising games and spreading mechanics |
 | `npm run scan` | The daily scan: collect, detect trends, write the daily note (`--no-db` for local only) |
+| `npm run briefs` | Weekly briefs via Claude Code headless, checked, saved as pending (`--dry-run`, `--from-file=`, `--context`) |
+| `npm run tower` | Slop Factory HQ + the Tower on http://127.0.0.1:4321 (`--demo` for sample data) |
+| `npm run schedule:install` / `:run -- daily\|weekly` / `:status` / `:remove` | Windows Task Scheduler for the daily scan and weekly briefs |
 | `npm run tiktok:probe` | Tests whether TikTok trend data can be read automatically |
 | `npm test` | Runs the offline tests (no accounts needed) |
 
@@ -43,6 +46,10 @@ source of truth: https://claude.ai/artifact/UMnPYbvAYPmei6avbcwxLU
 - `src/lib/`: env loading and the Supabase client
 - `src/collector/`: Roblox data collector and TikTok probe
 - `src/trends/`: trend detector and mechanic tagging
+- `src/scan/`: the daily scan
+- `src/briefs/`: weekly brief context, prompt, checks and runner (`depot.js` lists the depot templates)
+- `src/tower/`: the Tower server, data stores and the HQ page (`public/`)
+- `src/schedule/` + `scripts/windows/`: Task Scheduler setup and run wrappers
 - `src/scripts/`: command-line entry points
 - `supabase/migrations/`: SQL for the database tables
 - `tests/`: offline tests with fake data

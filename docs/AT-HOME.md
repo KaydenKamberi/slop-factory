@@ -1,6 +1,6 @@
 # At home: what Kayden needs to do
 
-Checkpoints 2–6 are written and pass 36 offline tests. They haven't touched your real
+Checkpoints 2–6, 8, 10 and 12 (everything Claude can do) are written and pass 66 offline tests. They haven't touched your real
 Supabase or Roblox yet, because that needs checkpoint 1 done on your computer.
 This should take about 20–30 minutes. Everything here is free.
 
@@ -18,7 +18,7 @@ You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
    npm install
    npm test
    ```
-   `npm test` should end with `# pass 36` and `# fail 0`. If it does, the code arrived safely.
+   `npm test` should end with `# pass 66` and `# fail 0`. If it does, the code arrived safely.
 4. **Make the Supabase project.** On supabase.com, create a new project called `slop-factory`
    on your existing account, on the free plan. Save the database password somewhere safe.
    - Heads-up: the free plan allows 2 active projects. If you already have 2, pause one
@@ -41,7 +41,7 @@ You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
    `echo $env:ANTHROPIC_API_KEY`. It should print nothing. If it prints a key, remove it
    (Windows: Settings, then Environment Variables), or Claude Code would bill the API instead of Pro.
 9. **Hand back to Claude.** Open Claude Code in the `slop-factory` folder and say:
-   > checkpoint 1 done. Checkpoints 2–6 were built ahead offline; read docs/checkpoints.md and run the live checks.
+   > checkpoint 1 done. Checkpoints 2–6, 8, 10 and 12 were built ahead offline; read docs/checkpoints.md and run the live checks.
 
 ## What Claude Code will do next (you just watch)
 
@@ -53,21 +53,33 @@ You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
 | Checkpoint 4 live | `npm run tiktok:probe` | Either works, or says "Roblox data only" (the PRD's plan B) |
 | Checkpoint 5 live | `npm run trends` | Top games now; "rising" needs a 2nd collect about 24h later |
 | Checkpoint 6 live | `npm run scan` | A short daily note printed and saved to `daily_notes` |
+| Checkpoint 12 live | `npm run schedule:install`, then `npm run schedule:run -- daily` | Two tasks under "SlopFactory" in Task Scheduler; a new line in `logs/daily-scan.log` |
+| Checkpoint 10 live | `npm run tower` | The HQ map at http://127.0.0.1:4321 with today's note in the Tower |
 
 **One thing only you can do:** after `npm run collect`, open 2–3 of the printed roblox.com
 links and check the player counts are roughly the same (they change by the minute, so
 close is fine). That's the checkpoint 4 spot-check.
 
-Checkpoint 6 (the daily scan) is already built too, so after these checks Claude stops at
-**checkpoint 7**, which is yours.
+Installing the schedule early means the daily scans pile up on their own while you do
+checkpoint 7 over time. Want to see the Tower right now, before there's real data? Run
+`npm run tower -- --demo` (made-up sample data, no Supabase needed).
 
-## Checkpoint 7: review the first daily scans (you)
+## Your checkpoints (do them whenever you like)
 
-1. Run `npm run scan` once a day, by hand, for 3–5 days. Try to run it at about the same time each day.
-   The first day only lists the top games. "Rising" starts from day 2.
-2. Read each note (it prints in the terminal; it's also saved in Supabase under `daily_notes`).
-3. Then tell Claude Code what's **useful**, what's **wrong** (a game marked rising that isn't, or
-   a game tagged with the wrong mechanic), and what's **missing**. Claude tunes the rules from that.
+**7. Review the first daily scans.** The scan runs by itself every day at 5pm. After 3–5 days,
+open the Tower (`npm run tower`) or read `daily_notes` in Supabase. Tell Claude Code what's
+**useful**, what's **wrong** (a game marked rising that isn't, a wrong mechanic tag) and
+what's **missing**. Claude tunes the rules from that.
+
+**9. Review the first weekly briefs.** Once there are 3+ daily notes, try
+`npm run briefs -- --dry-run` (writes and checks briefs, saves nothing), then `npm run briefs`.
+After that they arrive every Sunday at 5:30pm. Would you build any of them? Tell Claude Code
+what to change; the brief rules live in `src/briefs/prompt.js`.
+
+**11. Try the Tower.** `npm run tower`, click the Tower, and approve or reject a brief.
+
+**13. Final sign-off.** After a few days of automatic runs (`npm run schedule:status` shows
+the last results), approve the first brief. That becomes game 1.
 
 ## Things to watch for
 - **Roblox may have renamed its charts.** The collector reports any it couldn't find and
@@ -76,5 +88,9 @@ Checkpoint 6 (the daily scan) is already built too, so after these checks Claude
   morning and evening, so same-time comparisons are fairest.
 - **Supabase pauses free projects after a week without use.** The daily scan will keep it
   awake once it's running. If it pauses before then, click Restore in Supabase.
+- **Your PC needs to be on (and you logged in)** for the scheduled runs. If it's asleep at
+  5pm, the scan runs as soon as it wakes up.
+- **The weekly briefs use your Claude Pro plan** through Claude Code, so they count toward
+  your usage, but there's no extra cost. If `ANTHROPIC_API_KEY` is set, the brief writer ignores it.
 - **Costs: none so far.** GitHub, Supabase free, Node, Roblox's public data and Claude Pro
   are all already covered.

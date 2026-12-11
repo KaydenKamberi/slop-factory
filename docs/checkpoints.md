@@ -8,12 +8,12 @@
 | 4 | Roblox data collector | Claude | Built and tested offline; live run waiting on checkpoint 1 |
 | 5 | Trend detector | Claude | Built and tested offline with fake data |
 | 6 | Daily scan command | Claude | Built and tested offline; live run waiting on checkpoint 1 |
-| 7 | Review the first daily scans | Kayden | Not started |
-| 8 | Weekly brief writer | Claude | Not started |
+| 7 | Review the first daily scans | Kayden | Doing it over time (Kayden said to keep building meanwhile) |
+| 8 | Weekly brief writer | Claude | Built and tested offline; live run needs 3+ daily notes |
 | 9 | Review the first weekly briefs | Kayden | Not started |
-| 10 | Tower: daily brief tab | Claude | Not started |
+| 10 | Tower: daily brief tab | Claude | Built and tested offline (demo data + browser check) |
 | 11 | Try the Tower | Kayden | Not started |
-| 12 | Automatic schedule | Claude | Not started |
+| 12 | Automatic schedule | Claude | Built; install and trigger test on Kayden's PC |
 | 13 | Final sign-off | Kayden | Not started |
 
 ## Log
@@ -68,3 +68,47 @@ PRD check (shop module added to the template depot on Dec 11): no changes needed
 checkpoints 2–6. It applies when the depot is built.
 
 Test totals: 36 offline tests, all passing (`npm test`).
+
+### 2026-12-11: checkpoints 8, 10 and 12 built ahead
+Kayden is doing checkpoint 7 over time and asked to keep building.
+
+**8. Weekly brief writer**: `npm run briefs` gathers the last 7 daily notes into one
+context (rising games with days rising and evidence, mechanics, big games, depot
+templates, rules), asks Claude Code headless (`claude -p`, Pro plan; `ANTHROPIC_API_KEY`
+is stripped so it can never bill the API) for 3–5 briefs, checks them, and saves them as
+`pending`, plus a `weekly_reports` row with "big games worth a look". If the checks fail,
+the errors go back to the writer once more; if it still fails, nothing is saved.
+Checks: all fields present; 3–5 briefs; one-line core loop; complexity Low/Medium/High and
+all Low while fewer than 3 games are built; templates only from the depot; title/theme
+can't reuse a charted game's name; 2+ evidence items, each pointing at a real game or
+mechanic from the notes, with a number, and numbers about a game must match its data.
+`--dry-run`, `--from-file=` and `--context` help when writing or checking by hand.
+New table: `weekly_reports` (added to `0001_idea_factory.sql`, which hasn't been run yet).
+Tested: 17 tests with a fake writer (good draft, every failure type, retry with errors,
+give-up path, too few notes), a fake `claude` program (JSON output, API key stripped),
+and inserts into the real tables.
+
+**10. The Tower**: `npm run tower` serves Slop Factory HQ on http://127.0.0.1:4321 (this
+computer only; the Supabase key stays on the server). A pixel-art isometric wasteland in
+greyscale: the panopticon Tower with a sweeping searchlight and a red light that blinks
+while briefs wait, District 1's seven factories (smoke only while a factory's handoff is
+`running`; hazard stripes on the idea factory when briefs wait), dead trees, ash. No HUD:
+clicking the Tower opens the daily brief tab: today's summary, briefs waiting with
+Approve/Reject and an optional note, rising games with evidence, mechanics, top games,
+big games worth a look, recent decisions. `--demo` uses made-up data.
+Safety: approve/reject only from the Tower page (custom header + same-origin check), a
+brief can only be decided once, strict content security policy, no path escapes.
+Tested: 6 server tests, plus a real headless Chrome run on demo data: map draws, Tower
+opens, Approve updated the brief, no console errors.
+
+**12. Automatic schedule**: `npm run schedule:install` registers two Windows Task Scheduler
+tasks under `\SlopFactory\` (no admin): Daily Scan at 17:00 and Weekly Briefs on Sundays
+at 17:30 (change with `--daily-at=`, `--weekly-day=`, `--weekly-at=`). They run as Kayden
+while logged in, catch up after sleep, run on battery, and stop after an hour. Each runs a
+`.cmd` wrapper that logs to `logs/`. `schedule:run -- daily|weekly` triggers one now,
+`schedule:status` shows last/next runs, `schedule:remove` deletes them.
+Tested: 7 tests on the generated commands (quoting, settings, times) and the wrappers.
+Not tested: the real install, which needs Windows. A PowerShell syntax check was skipped
+because downloading PowerShell into the workspace was blocked.
+
+Test totals: 66 offline tests, all passing (`npm test`).
