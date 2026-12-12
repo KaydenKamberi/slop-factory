@@ -96,27 +96,30 @@ Everything below is free except the Max plan. Two accounts are new: Pixabay (mus
 **Kayden's laptop.** Intel Core Ultra 5 225U, 16 GB RAM, built-in Intel Graphics, 238 GB storage with about 100 GB free (cleared Dec 12).
 
 - **Free space is solved.** Blender, the voice and timing models, music and renders need roughly 10 to 15 GB working room. 100 GB covers that with room for months of episodes.
-- **Rendering uses Blender Eevee (decided Dec 12).** Kayden chose Eevee for its quality and will render overnight, plugged in with sleep off. Expect about 1 to 1.5 hours per episode. Three.js stays the fallback only if checkpoint 1's test shot is far slower than that.
+- **Rendering uses Blender Eevee (decided Dec 12).** Kayden chose Eevee for its quality and will render overnight, plugged in with sleep off. Expect about 1 to 1.5 hours per episode. Three.js stays the fallback only if checkpoint 2's test shot is far slower than that.
 - **Voice runs fine on the processor.** Kokoro and faster-whisper don't need a graphics card.
 
 ## Build order, risks and open questions
 
 The build aims at one finished pilot (the leech collector) before any automation runs overnight. Checkpoints stop wherever Kayden is needed.
 
-1. **Install the tools** (Kayden): Blender, FFmpeg, Python 3.11, a Pixabay account; run Blender's benchmark.
-2. **District 3 tables** (Claude): `episodes` with a status column, `assets`, `episode_files`; reuse `handoffs`.
-3. **Job Scout** (Claude): writes `brief.json` with sourced facts; tested on 3 jobs.
-4. **Script Station + Tower gate 1** (Claude): script template, the Shorts tab, approve or send back with a note.
-5. **Approve the first scripts** (Kayden).
-6. **Voice Booth** (Claude): Kokoro voice + word timings; Kayden picks the voice.
-7. **Asset Vault starter kit** (Claude): the pilot's marsh, collector, leeches, doctor's office and jars, plus a shared fog, lighting and camera rig.
-8. **Storyboard Desk** (Claude): `shots.json` from the script and word timings.
-9. **Render Factory** (Claude builds, runs on Kayden's PC).
-10. **Assembly Line** (Claude): captions, music, title card, `final.mp4`.
-11. **QA Inspector + Tower gate 2** (Claude).
-12. **Pilot review** (Kayden): watch the leech collector and decide whether the look works.
-13. **Posting Dock + overnight schedule** (Claude): Task Scheduler runs the queue; packages wait on the Tower.
-14. **Scoreboard** (later): stats from YouTube feed back into Job Scout.
+| # | Checkpoint | Who | What happens | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Set up tools and accounts | Kayden | Blender, FFmpeg, Python 3.11, Pixabay account; claim @SurviveThisJob on YouTube and TikTok; upgrade to Max; link a Console organization for API credits, create a key with a spending cap, save it as `SHORTS_API_KEY` in `.env` | Tools and Pixabay done Dec 12; handles, Max and API key to do |
+| 2 | Test render | Claude | A 5-second foggy marsh shot in Eevee, 720×1280, 24 fps, rendered headless on the laptop; reports seconds per frame | Not started |
+| 3 | District 3 tables | Claude, then Kayden | `episodes` with a status column, `assets`, `episode_files`; reuse `handoffs`. Kayden runs the SQL in Supabase | Not started |
+| 4 | Job Scout | Claude | `brief.json` with a source for every fact, on API credits; tested on 3 jobs | Not started |
+| 5 | Script Station + Tower gate 1 | Claude | Script template, the Shorts tab, approve or send back with a note | Not started |
+| 6 | Approve the first scripts | Kayden | Read the first scripts on the Tower and approve or reject them | Not started |
+| 7 | Voice Booth | Claude, then Kayden | Kokoro voice + faster-whisper word timings; Kayden picks the voice from samples | Not started |
+| 8 | Asset Vault starter kit | Claude | The pilot's marsh, collector, leeches, doctor's office and jars, plus a shared fog, lighting and camera rig. Most expensive step | Not started |
+| 9 | Storyboard Desk | Claude | `shots.json` from the script and word timings | Not started |
+| 10 | Render Factory | Claude | `shots.json` to Blender clips, run on the laptop | Not started |
+| 11 | Assembly Line | Claude, then Kayden | Captions, music, title card, `final.mp4`. Kayden downloads the Pixabay starter pack into `depot/audio/music/` and `depot/audio/sfx/`, with links in `depot/audio/sources.txt` | Not started |
+| 12 | QA Inspector + Tower gate 2 | Claude | Automatic checks, then the final-cut approval | Not started |
+| 13 | Pilot review | Kayden | Watch the leech collector episode and decide whether the look works | Not started |
+| 14 | Posting Dock + overnight schedule | Claude, then Kayden | Task Scheduler renders 3 a day; packages wait on the Tower. Kayden keeps the laptop plugged in with sleep off | Not started |
+| 15 | Scoreboard | Claude, then Kayden | Later: YouTube stats feed back into Job Scout. Kayden creates a Google Cloud project | Not started |
 
 **Risks.**
 
