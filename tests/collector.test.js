@@ -5,12 +5,13 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  collectSnapshot, snapshotToRows, rowsToSnapshots, normaliseExploreGame, getJson, config,
+  collectSnapshot, snapshotToRows, rowsToSnapshots, normaliseExploreGame, getJson, rateLimitWait, config,
 } from '../src/collector/roblox.js';
-import { saveLocal, loadLocal } from '../src/collector/store.js';
+import { saveLocal, loadLocal, loadFromSupabase } from '../src/collector/store.js';
 import { runProbes } from '../src/collector/tiktok-probe.js';
 
 config.delayMs = 1; // no waiting on retries in tests
+config.rateLimitMs = 1;
 
 const g = (id, name, players) => ({
   universeId: id, rootPlaceId: id * 10, name, playerCount: players, totalUpVotes: 900, totalDownVotes: 100,
@@ -145,4 +146,28 @@ test('TikTok probe reports not usable when pages are blocked', async () => {
 test('TikTok probe spots usable data', async () => {
   const fetchFn = async () => ({ ok: true, status: 200, text: async () => '{"hashtag_name":"roblox"}' });
   assert.equal((await runProbes({ fetchFn })).anyUsable, true);
+});
+
+test('rate limit wait follows the reset time Roblox sends, with a cap and a default', () => {
+  const res = (h) => ({ headers: new Headers(h) });
+  assert.equal(rateLimitWait(res({ 'x-ratelimit-reset': '42' })), 43_000);
+  assert.equal(rateLimitWait(res({ 'retry-after': '5', 'x-ratelimit-reset': '42' })), 6_000);
+  assert.equal(rateLimitWait(res({ 'retry-after': '9999' })), config.maxWaitMs);
+  assert.equal(rateLimitWait(res({})), config.rateLimitMs);
+});
+
+test('loading snapshots pages in a unique order, so no rows are skipped or repeated', async () => {
+  const all = Array.from({ length: 1056 }, (_, i) => ({
+    id: i + 1, run_id: i < 528 ? 'a' : 'b', captured_at: '2026-12-11T01:00:00Z',
+    universe_id: i + 1, root_place_id: null, name: `g${i}`, playing: 1, visits: 1,
+  }));
+  const orders = [];
+  const query = {
+    select: () => query, gte: () => query,
+    order: (col) => { orders.push(col); return query; },
+    range: async (from, to) => ({ data: all.slice(from, to + 1), error: null }),
+  };
+  const snaps = await loadFromSupabase({ from: () => query }, { now: new Date('2026-12-12T00:00:00Z') });
+  assert.deepEqual(snaps.map((s) => s.games.length), [528, 528]);
+  assert.deepEqual(orders.slice(0, 2), ['captured_at', 'id']);
 });

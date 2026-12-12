@@ -46,6 +46,7 @@ export async function loadFromSupabase(db, { sinceDays = 14, now = new Date() } 
       .select('run_id, captured_at, universe_id, root_place_id, name, description, creator_name, genre, playing, visits, sorts, best_rank')
       .gte('captured_at', since)
       .order('captured_at', { ascending: true })
+      .order('id', { ascending: true }) // a run's rows share one time; without this, pages can skip or repeat rows
       .range(from, from + 999);
     if (error) throw new Error(`Loading snapshots failed: ${error.message}`);
     rows.push(...data);

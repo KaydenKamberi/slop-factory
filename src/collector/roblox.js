@@ -20,19 +20,35 @@ export const WANTED_SORTS = [
 ];
 
 /** Tunable so tests don't have to wait on retry back-off. */
-export const config = { delayMs: 400 };
+export const config = { delayMs: 400, rateLimitMs: 20_000, maxWaitMs: 65_000 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * How long to wait after a 429. Roblox limits requests per 60-second window and says
+ * when the window resets, so wait for that; otherwise use a default that outlasts it
+ * over the retries.
+ */
+export function rateLimitWait(res) {
+  for (const name of ['retry-after', 'x-ratelimit-reset']) {
+    const seconds = Number.parseFloat(res.headers?.get?.(name) ?? '');
+    if (seconds >= 0) return Math.min(seconds * 1000 + 1000, config.maxWaitMs);
+  }
+  return config.rateLimitMs;
+}
 
 /** GET JSON with a polite delay and retries on rate limits / server hiccups. */
 export async function getJson(url, { fetchFn = fetch, retries = 3, delayMs = config.delayMs } = {}) {
   let lastErr;
+  let wait = 0;
   for (let attempt = 0; attempt <= retries; attempt++) {
-    if (attempt) await sleep(delayMs * 2 ** attempt);
+    if (attempt) await sleep(wait || delayMs * 2 ** attempt);
+    wait = 0;
     try {
       const res = await fetchFn(url, { headers: { accept: 'application/json' } });
       if (res.status === 429 || res.status >= 500) {
         lastErr = new Error(`HTTP ${res.status} from ${url}`);
+        if (res.status === 429) wait = rateLimitWait(res);
         continue;
       }
       if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);

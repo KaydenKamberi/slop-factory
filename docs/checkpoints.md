@@ -2,18 +2,18 @@
 
 | # | Checkpoint | Who | Status |
 |---|---|---|---|
-| 1 | Set up external tools | Kayden | Repo created; rest to do at home |
-| 2 | Project skeleton | Claude | Built; live Supabase check waiting on checkpoint 1 |
-| 3 | Supabase tables | Claude | Built and tested offline; live check waiting on checkpoint 1 |
-| 4 | Roblox data collector | Claude | Built and tested offline; live run waiting on checkpoint 1 |
-| 5 | Trend detector | Claude | Built and tested offline with fake data |
-| 6 | Daily scan command | Claude | Built and tested offline; live run waiting on checkpoint 1 |
+| 1 | Set up external tools | Kayden | Done, except the Roblox Open Cloud key (waiting on the group, 100 Robux) |
+| 2 | Project skeleton | Claude | Done; live check passed Dec 11 |
+| 3 | Supabase tables | Claude | Done; live check passed Dec 11 |
+| 4 | Roblox data collector | Claude | Live run passed Dec 11; Kayden's player-count spot-check still to do |
+| 5 | Trend detector | Claude | Runs live; first real rising/falling comparison comes with the Dec 12 scan |
+| 6 | Daily scan command | Claude | Done; live run passed Dec 11 |
 | 7 | Review the first daily scans | Kayden | Doing it over time (Kayden said to keep building meanwhile) |
-| 8 | Weekly brief writer | Claude | Built and tested offline; live run needs 3+ daily notes |
+| 8 | Weekly brief writer | Claude | Built and tested offline; live run needs 3+ daily notes (has 1) |
 | 9 | Review the first weekly briefs | Kayden | Not started |
-| 10 | Tower: daily brief tab | Claude | Built and tested offline (demo data + browser check); online on Vercel after at-home step 9 |
+| 10 | Tower: daily brief tab | Claude | Live data works on Kayden's PC; online Tower deployed by Kayden, not checked by Claude |
 | 11 | Try the Tower | Kayden | Not started |
-| 12 | Automatic schedule | Claude | Built; install and trigger test on Kayden's PC |
+| 12 | Automatic schedule | Claude | Done; installed and trigger test passed Dec 11 |
 | 13 | Final sign-off | Kayden | Not started |
 
 ## Log
@@ -147,3 +147,22 @@ function with Vercel's routing. Not tested: a real deploy, which needs Kayden's 
 account (at-home step 9).
 
 Test totals: 78 offline tests, all passing (`npm test`).
+
+### 2026-12-11: live checks on Kayden's PC
+Checkpoint 1 is done except the Roblox Open Cloud key (at-home step 8), postponed until the
+Slop Factory Games group exists. `ANTHROPIC_API_KEY` is not set.
+Passed live: `npm run check`; `tables:check` (all 7 tables); `collect` (528 games, all 6
+charts found); `trends` (one day of data, so nothing to compare yet); `scan` (note saved for
+Dec 11); `schedule:install` and a triggered daily scan (exit code 0); the local Tower's page
+and data. `tiktok:probe` says TikTok isn't readable, so scans use Roblox data only.
+Not checked: the online Tower, the Tower in a browser on real data, and weekly briefs.
+
+Two bugs found and fixed:
+- **Rate limits**: the second collection in a few minutes failed with HTTP 429 because
+  retries gave up after about 6 seconds. The collector now waits for the reset time Roblox
+  sends (up to 65 seconds).
+- **Loading snapshots**: pages of 1,000 rows were ordered only by scan time, which every
+  row in a scan shares, so rows could be skipped or repeated. They're now also ordered by
+  id. Checked live with 3 scans (1,584 rows): 528 unique games in each.
+
+Test totals: 80 offline tests, all passing (`npm test`).
