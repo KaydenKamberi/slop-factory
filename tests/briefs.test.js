@@ -199,8 +199,10 @@ test('prompt carries the rules and the data', () => {
 
 test('Claude Code writer: reads JSON output and strips ANTHROPIC_API_KEY', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'fakeclaude-'));
-  const bin = join(dir, 'claude');
-  writeFileSync(bin, `#!/usr/bin/env node
+  // Windows can't run a shebang script, so there the fake is a .cmd that calls node.
+  const script = join(dir, 'claude.js');
+  const bin = process.platform === 'win32' ? join(dir, 'claude.cmd') : script;
+  writeFileSync(script, `#!/usr/bin/env node
 let input = '';
 process.stdin.on('data', (d) => (input += d));
 process.stdin.on('end', () => {
@@ -209,7 +211,8 @@ process.stdin.on('end', () => {
   console.log(JSON.stringify({ type: 'result', is_error: false, result }));
 });
 `);
-  chmodSync(bin, 0o755);
+  chmodSync(script, 0o755);
+  if (process.platform === 'win32') writeFileSync(bin, '@node "%~dp0claude.js" %*\r\n');
   process.env.ANTHROPIC_API_KEY = 'should-not-leak';
   try {
     const out = JSON.parse(await claudeCodeWriter({ bin })('hello prompt'));
