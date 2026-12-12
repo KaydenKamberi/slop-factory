@@ -121,3 +121,14 @@ alter table trending_mechanics  enable row level security;
 alter table briefs              enable row level security;
 alter table weekly_reports      enable row level security;
 alter table handoffs            enable row level security;
+
+-- Newer Supabase projects don't give the server key (service_role) access to tables
+-- made in SQL, so grant it here. Only service_role: anon/browser keys stay locked out.
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant usage on schema public to service_role;
+    grant all on all tables in schema public to service_role;
+    grant all on all sequences in schema public to service_role;
+  end if;
+end $$;
