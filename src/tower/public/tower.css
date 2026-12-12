@@ -54,6 +54,10 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
 h1 { margin: 4px 0 0; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; }
 #close { background: none; border: 1px solid var(--line); color: var(--text); font: inherit; font-size: 16px; width: 34px; height: 34px; cursor: pointer; }
 #close:hover { border-color: var(--text); }
+.head-actions { display: flex; gap: 8px; align-items: center; }
+#logout { background: none; border: 1px solid var(--line); color: var(--text); font: inherit; font-size: 13px; height: 34px; padding: 0 10px; cursor: pointer; }
+#logout:hover { border-color: var(--text); }
+#logout[hidden] { display: none; }
 
 .tabs { display: flex; gap: 2px; padding: 0 20px; background: #141414; border-bottom: 1px solid var(--line); }
 .tab { background: none; border: 0; border-bottom: 3px solid transparent; color: var(--dim); font: inherit; font-size: 13px; padding: 10px 6px; letter-spacing: .08em; text-transform: uppercase; }

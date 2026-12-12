@@ -1,0 +1,7 @@
+.env
+.env.*
+data/
+logs/
+assets/
+docs/ui-style/
+node_modules/

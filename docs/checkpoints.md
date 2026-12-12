@@ -11,7 +11,7 @@
 | 7 | Review the first daily scans | Kayden | Doing it over time (Kayden said to keep building meanwhile) |
 | 8 | Weekly brief writer | Claude | Built and tested offline; live run needs 3+ daily notes |
 | 9 | Review the first weekly briefs | Kayden | Not started |
-| 10 | Tower: daily brief tab | Claude | Built and tested offline (demo data + browser check) |
+| 10 | Tower: daily brief tab | Claude | Built and tested offline (demo data + browser check); online on Vercel after at-home step 9 |
 | 11 | Try the Tower | Kayden | Not started |
 | 12 | Automatic schedule | Claude | Built; install and trigger test on Kayden's PC |
 | 13 | Final sign-off | Kayden | Not started |
@@ -112,3 +112,38 @@ Not tested: the real install, which needs Windows. A PowerShell syntax check was
 because downloading PowerShell into the workspace was blocked.
 
 Test totals: 66 offline tests, all passing (`npm test`).
+
+### 2026-12-11: house UI style kit (Kayden's call)
+Kayden picked the look for every game's UI from reference videos of top simulator games.
+It's now a skill every factory loads: `.claude/skills/roblox-ui-style/SKILL.md` (rules,
+screen layouts, theming, checklist), with `depot/ui-kit/UIStyle.luau` (colours, sizes,
+fonts, block/text/icon builders, bob/pulse/wiggle/spin/glint motion), the pixel-art icon
+kit `src/ui-kit/` + `npm run icons` (PNG/SVG, no dependencies), and the 5 approved
+mockups in `docs/ui-style/mockups/`.
+Idea factory: every brief now needs a `ui_theme` (shop title, original mascot, corner
+decoration, accent colour), checked like the other fields, saved in a new
+`briefs.ui_theme` column and shown on the Tower's brief cards.
+New setup step for Kayden: a group Open Cloud key (`ROBLOX_OPEN_CLOUD_KEY`) so the
+publish factory can upload icons (see `docs/AT-HOME.md`).
+Tested: 5 new tests (icon outlines and shading, real PNG/SVG output, ui_theme checks,
+the new column). Not tested: `UIStyle.luau` in Studio, and a Luau type check, because
+downloading the Luau analyzer into the workspace was blocked.
+
+Test totals: 71 offline tests, all passing (`npm test`).
+
+### 2026-12-11: the Tower goes online on Vercel (Kayden's call)
+Kayden wants to open the Tower away from his PC, and already uses Vercel. The same
+server code now runs as one Vercel function (`api/index.js`, `vercel.json`): every path is
+sent to it, it serves the HQ page and the API, and the Supabase key stays in Vercel's
+environment variables. Everything (page, scripts, data, approve/reject) sits behind a
+password login (`TOWER_PASSWORD`, 12+ characters): a signed HttpOnly, SameSite=Strict,
+Secure cookie for 30 days, growing delays after 5 wrong guesses, sign-out button, and the
+site refuses to run at all without a password. `vercel-static/robots.txt` keeps it out of
+search engines. Local `npm run tower` is unchanged (no login unless `--login`).
+Tested: 7 new tests (redirects to login, 401 on data, wrong/right password, cookie flags,
+forged and expired cookies, Vercel's `?__path=` routing, sign-out, guess delays, locked
+without a password), plus a real `vercel build` of the repo and a run of the built
+function with Vercel's routing. Not tested: a real deploy, which needs Kayden's Vercel
+account (at-home step 9).
+
+Test totals: 78 offline tests, all passing (`npm test`).

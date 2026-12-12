@@ -383,9 +383,11 @@ fit();
 async function load() {
   try {
     const res = await fetch('/api/state');
+    if (res.status === 401) return window.location.assign('/login');
     if (!res.ok) throw new Error((await res.json()).error ?? `HTTP ${res.status}`);
     state = await res.json();
     loadError = null;
+    document.getElementById('logout').hidden = !state.online;
   } catch (err) {
     loadError = err.message;
   }
@@ -430,6 +432,7 @@ function briefCard(b) {
         headers: { 'content-type': 'application/json', 'x-tower': '1' },
         body: JSON.stringify({ decision, feedback: note.value }),
       });
+      if (res.status === 401) return window.location.assign('/login');
       const body = await res.json();
       if (!res.ok) throw new Error(body.error ?? `HTTP ${res.status}`);
       result.textContent = decision === 'approved' ? 'Approved' : 'Rejected';
@@ -452,6 +455,7 @@ function briefCard(b) {
       h('dt', {}, 'Theme'), h('dd', {}, b.theme),
       h('dt', {}, 'Loop'), h('dd', {}, b.core_loop),
       h('dt', {}, 'Twist'), h('dd', {}, b.twist),
+      ...(b.ui_theme?.shop_title ? [h('dt', {}, 'UI'), h('dd', {}, `${b.ui_theme.shop_title} · ${b.ui_theme.accent} · mascot: ${b.ui_theme.mascot} · ${b.ui_theme.decoration}`)] : []),
       h('dt', {}, 'Uses'), h('dd', {}, h('div', { class: 'chips' }, (b.templates ?? []).map((t) => h('span', { class: 'chip' }, t)))),
     ),
     h('p', { class: 'meta' }, 'Evidence'),
@@ -551,6 +555,10 @@ function closePanel() {
 }
 hit.addEventListener('click', openPanel);
 document.getElementById('close').addEventListener('click', closePanel);
+document.getElementById('logout').addEventListener('click', async () => {
+  await fetch('/logout', { method: 'POST', headers: { 'x-tower': '1' } }).catch(() => {});
+  window.location.assign('/login');
+});
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
 canvas.addEventListener('click', () => { if (panel.classList.contains('open')) closePanel(); });
 
