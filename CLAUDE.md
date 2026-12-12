@@ -5,7 +5,9 @@ source of truth: https://claude.ai/artifact/UMnPYbvAYPmei6avbcwxLU
 
 ## Words we use
 - **District**: a numbered project. District 1 = Roblox games (active). District 2 =
-  kitchen-gadget dropshipping (backlog: don't touch unless Kayden asks).
+  kitchen-gadget dropshipping (backlog: don't touch unless Kayden asks). District 3 = Shorts
+  Studio, "Would You Survive This Job?" 3D shorts for @SurviveThisJob (planned). Its live PRD:
+  https://claude.ai/artifact/2ptxToJF25XjymtXuEyu5j (snapshot in `docs/district3-prd.md`).
 - **Factory**: a team of agents with one job. **Manager**: the lead agent of a factory.
 - **The Tower**: Kayden's hub page where he approves things.
 
