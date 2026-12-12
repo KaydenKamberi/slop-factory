@@ -20,6 +20,7 @@
     "schedule:run": "node src/scripts/schedule.js run",
     "schedule:status": "node src/scripts/schedule.js status",
     "schedule:remove": "node src/scripts/schedule.js remove",
+    "icons": "node src/scripts/icons.js",
     "test": "node --test \"tests/**/*.test.js\""
   },
   "dependencies": {

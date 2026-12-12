@@ -112,3 +112,21 @@ Not tested: the real install, which needs Windows. A PowerShell syntax check was
 because downloading PowerShell into the workspace was blocked.
 
 Test totals: 66 offline tests, all passing (`npm test`).
+
+### 2026-12-11: house UI style kit (Kayden's call)
+Kayden picked the look for every game's UI from reference videos of top simulator games.
+It's now a skill every factory loads: `.claude/skills/roblox-ui-style/SKILL.md` (rules,
+screen layouts, theming, checklist), with `depot/ui-kit/UIStyle.luau` (colours, sizes,
+fonts, block/text/icon builders, bob/pulse/wiggle/spin/glint motion), the pixel-art icon
+kit `src/ui-kit/` + `npm run icons` (PNG/SVG, no dependencies), and the 5 approved
+mockups in `docs/ui-style/mockups/`.
+Idea factory: every brief now needs a `ui_theme` (shop title, original mascot, corner
+decoration, accent colour), checked like the other fields, saved in a new
+`briefs.ui_theme` column and shown on the Tower's brief cards.
+New setup step for Kayden: a group Open Cloud key (`ROBLOX_OPEN_CLOUD_KEY`) so the
+publish factory can upload icons (see `docs/AT-HOME.md`).
+Tested: 5 new tests (icon outlines and shading, real PNG/SVG output, ui_theme checks,
+the new column). Not tested: `UIStyle.luau` in Studio, and a Luau type check, because
+downloading the Luau analyzer into the workspace was blocked.
+
+Test totals: 71 offline tests, all passing (`npm test`).

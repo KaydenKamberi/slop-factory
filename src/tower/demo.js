@@ -38,6 +38,7 @@ export function demoSeed() {
         core_loop: 'Cast, reel in glowing fish, sell them, buy a stronger rod',
         twist: 'Fish mutate into rarer colours the longer they sit in your tank',
         templates: ['click-to-gain', 'basic-shop', 'rebirths'],
+        ui_theme: { shop_title: 'GLOWFISH SHOP', mascot: 'a lantern fish in a diving helmet', decoration: 'coral and bubbles', accent: 'cyan' },
         evidence: [
           { claim: 'Reef Rod Rush rose 3 days in a row, up 167% at its best', game: 'Reef Rod Rush', url: 'https://www.roblox.com/games/1' },
           { claim: 'Fishing had 2 rising games today', mechanic: 'fishing' },
@@ -49,6 +50,7 @@ export function demoSeed() {
         core_loop: 'Collect pond stones, hatch moss pets, pets gather more stones',
         twist: 'Pets grow flowers on their backs that boost nearby pets',
         templates: ['click-to-gain', 'basic-shop', 'rebirths'],
+        ui_theme: { shop_title: 'POND SHOP', mascot: 'a frog gardener with a leaf hat', decoration: 'lily pads and pebbles', accent: 'green' },
         evidence: [
           { claim: 'Critter Hatch up 33% to 1,600 playing', game: 'Critter Hatch', url: 'https://www.roblox.com/games/3' },
           { claim: 'Pets on 6 charted games', mechanic: 'pets' },

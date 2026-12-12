@@ -80,6 +80,9 @@ create table if not exists briefs (
   decided_at   timestamptz
 );
 create index if not exists briefs_status on briefs (status, week_of desc);
+-- The game's UI theme for the house style (.claude/skills/roblox-ui-style):
+-- {shop_title, mascot, decoration, accent}. Added Dec 11, 2026.
+alter table briefs add column if not exists ui_theme jsonb not null default '{}';
 
 -- The weekly report beside the briefs: the "big games worth a look" section and the
 -- week's mechanic picture, for Kayden's own (non-slop) game ideas.

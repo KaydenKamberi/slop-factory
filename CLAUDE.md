@@ -24,8 +24,14 @@ source of truth: https://claude.ai/artifact/UMnPYbvAYPmei6avbcwxLU
 - The server controls currency, purchases and rewards; the client only asks.
 - Original characters and creatures only. No one else's IP.
 
+## Game UI
+- Every game's UI follows the house style: read `.claude/skills/roblox-ui-style/SKILL.md`
+  before designing, building or reviewing any UI. Build with `depot/ui-kit/UIStyle.luau`,
+  make icons with `npm run icons`, and match `docs/ui-style/mockups/`.
+
 ## Secrets
-- `.env` holds `SUPABASE_URL` and `SUPABASE_SERVICE_KEY`. Never print, log or commit it.
+- `.env` holds `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `ROBLOX_OPEN_CLOUD_KEY` and `ROBLOX_GROUP_ID`.
+  Never print, log or commit it.
 - Make sure no `ANTHROPIC_API_KEY` is set, so Claude Code bills Kayden's Pro plan, not the API.
 
 ## Commands
@@ -40,6 +46,7 @@ source of truth: https://claude.ai/artifact/UMnPYbvAYPmei6avbcwxLU
 | `npm run tower` | Slop Factory HQ + the Tower on http://127.0.0.1:4321 (`--demo` for sample data) |
 | `npm run schedule:install` / `:run -- daily\|weekly` / `:status` / `:remove` | Windows Task Scheduler for the daily scan and weekly briefs |
 | `npm run tiktok:probe` | Tests whether TikTok trend data can be read automatically |
+| `npm run icons` | Writes the pixel-art UI icons to `assets/icons/` (PNG + SVG; `-- coin gem` for some) |
 | `npm test` | Runs the offline tests (no accounts needed) |
 
 ## Layout
@@ -50,7 +57,10 @@ source of truth: https://claude.ai/artifact/UMnPYbvAYPmei6avbcwxLU
 - `src/briefs/`: weekly brief context, prompt, checks and runner (`depot.js` lists the depot templates)
 - `src/tower/`: the Tower server, data stores and the HQ page (`public/`)
 - `src/schedule/` + `scripts/windows/`: Task Scheduler setup and run wrappers
+- `src/ui-kit/`: pixel-art icon definitions and PNG export for the UI style
+- `depot/ui-kit/`: `UIStyle.luau`, the Roblox side of the UI style (colours, fonts, helpers)
 - `src/scripts/`: command-line entry points
 - `supabase/migrations/`: SQL for the database tables
 - `tests/`: offline tests with fake data
-- `docs/`: checkpoint log
+- `docs/`: checkpoint log, at-home steps, UI mockups (`docs/ui-style/`)
+- `.claude/skills/roblox-ui-style/`: the house UI style every factory follows

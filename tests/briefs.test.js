@@ -44,6 +44,7 @@ const goodBrief = (title, extra = {}) => ({
     { universeId: 1, claim: 'Reef Rod Rush rose on 5 of 5 days, up 40% at its best' },
     { mechanic: 'fishing', claim: 'Fishing had 10 rising-game days this week' },
   ],
+  ui_theme: { shop_title: 'ABYSS SHOP', mascot: 'a lantern fish in a diving helmet', decoration: 'coral and bubbles', accent: 'cyan' },
   ...extra,
 });
 const GOOD = { briefs: [goodBrief('Glowfish Lab'), goodBrief('Tank Tycoon Tides'), goodBrief('Abyss Angler')] };
@@ -75,6 +76,18 @@ test('a good draft passes and is normalised for the briefs table', () => {
   assert.equal(b.week_of, '2026-12-07');
   assert.equal(b.evidence[0].game, 'Reef Rod Rush');
   assert.match(b.evidence[0].url, /roblox\.com\/games/);
+  assert.deepEqual(b.ui_theme, { shop_title: 'ABYSS SHOP', mascot: 'a lantern fish in a diving helmet', decoration: 'coral and bubbles', accent: 'cyan' });
+});
+
+test('every brief needs a house-style ui_theme', () => {
+  const e = errorsFor([
+    goodBrief('A one', { ui_theme: undefined }),
+    goodBrief('A two', { ui_theme: { shop_title: 'SHOP', mascot: 'a crab', decoration: 'shells', accent: 'pink' } }),
+    goodBrief('A three', { ui_theme: { shop_title: 'SHOP', mascot: '', decoration: 'shells', accent: 'red' } }),
+  ]);
+  assert.match(e, /A one"\): missing ui_theme/);
+  assert.match(e, /ui_theme.accent must be one of/);
+  assert.match(e, /ui_theme is missing mascot/);
 });
 
 const errorsFor = (briefs, c = ctx()) => validateBriefs({ briefs }, c).errors.join('\n');
@@ -180,6 +193,8 @@ test('prompt carries the rules and the data', () => {
   assert.match(p, /EVERY brief must be Low/);
   assert.match(p, /Reef Rod Rush/);
   assert.match(p, /Original creatures, characters and names only/);
+  assert.match(p, /ui_theme/);
+  assert.match(p, /roblox-ui-style/);
 });
 
 test('Claude Code writer: reads JSON output and strips ANTHROPIC_API_KEY', async () => {
@@ -216,9 +231,9 @@ test('briefs and the weekly report fit the real tables', async () => {
   const { briefs } = validateBriefs(GOOD, ctx());
   for (const b of briefs) {
     await db.query(
-      `insert into briefs (week_of, title, theme, core_loop, twist, templates, complexity, evidence, status)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-      [b.week_of, b.title, b.theme, b.core_loop, b.twist, b.templates, b.complexity, JSON.stringify(b.evidence), b.status]
+      `insert into briefs (week_of, title, theme, core_loop, twist, templates, complexity, evidence, ui_theme, status)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+      [b.week_of, b.title, b.theme, b.core_loop, b.twist, b.templates, b.complexity, JSON.stringify(b.evidence), JSON.stringify(b.ui_theme), b.status]
     );
   }
   const r = buildWeeklyReport(ctx());
@@ -227,5 +242,6 @@ test('briefs and the weekly report fit the real tables', async () => {
     [r.week_of, r.summary, JSON.stringify(r.big_games), JSON.stringify(r.mechanics), r.days_used]
   );
   assert.equal((await db.query(`select count(*)::int as n from briefs where status = 'pending'`)).rows[0].n, 3);
+  assert.equal((await db.query(`select ui_theme from briefs limit 1`)).rows[0].ui_theme.accent, 'cyan');
   assert.equal((await db.query(`select big_games from weekly_reports`)).rows[0].big_games[0].name, 'Giant Hangout World');
 });

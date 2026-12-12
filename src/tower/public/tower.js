@@ -452,6 +452,7 @@ function briefCard(b) {
       h('dt', {}, 'Theme'), h('dd', {}, b.theme),
       h('dt', {}, 'Loop'), h('dd', {}, b.core_loop),
       h('dt', {}, 'Twist'), h('dd', {}, b.twist),
+      ...(b.ui_theme?.shop_title ? [h('dt', {}, 'UI'), h('dd', {}, `${b.ui_theme.shop_title} · ${b.ui_theme.accent} · mascot: ${b.ui_theme.mascot} · ${b.ui_theme.decoration}`)] : []),
       h('dt', {}, 'Uses'), h('dd', {}, h('div', { class: 'chips' }, (b.templates ?? []).map((t) => h('span', { class: 'chip' }, t)))),
     ),
     h('p', { class: 'meta' }, 'Evidence'),

@@ -3,7 +3,10 @@
 // point at a game or mechanic from this week's notes and include a number.
 import { TEMPLATE_NAMES } from './depot.js';
 
-const REQUIRED = ['title', 'theme', 'core_loop', 'twist', 'templates', 'complexity', 'evidence'];
+const REQUIRED = ['title', 'theme', 'core_loop', 'twist', 'templates', 'complexity', 'evidence', 'ui_theme'];
+/** Accent swatches from depot/ui-kit/UIStyle.luau a game's shop frame can use. */
+export const UI_ACCENTS = ['green', 'blue', 'yellow', 'orange', 'purple', 'red', 'cyan'];
+const UI_FIELDS = ['shop_title', 'mascot', 'decoration', 'accent'];
 const COMPLEXITY = ['Low', 'Medium', 'High'];
 
 /** All numbers mentioned in a value (commas ignored), e.g. "2,400 (+167%)" -> ["2400","167"]. */
@@ -66,10 +69,20 @@ export function validateBriefs(draft, context) {
       if (!TEMPLATE_NAMES.includes(t)) errors.push(`${label}: "${t}" is not a depot template. Use only: ${TEMPLATE_NAMES.join(', ')}.`);
     }
 
+    if (b?.ui_theme !== undefined && b?.ui_theme !== null && b?.ui_theme !== '') {
+      const ui = b.ui_theme;
+      if (typeof ui !== 'object' || Array.isArray(ui)) errors.push(`${label}: ui_theme must be an object.`);
+      else {
+        for (const f of UI_FIELDS) if (!String(ui[f] ?? '').trim()) errors.push(`${label}: ui_theme is missing ${f}.`);
+        if (ui.accent && !UI_ACCENTS.includes(ui.accent)) errors.push(`${label}: ui_theme.accent must be one of ${UI_ACCENTS.join(', ')}.`);
+        if (ui.shop_title && String(ui.shop_title).length > 24) errors.push(`${label}: ui_theme.shop_title must be 24 characters or fewer.`);
+      }
+    }
+
     const t = norm(b?.title);
     if (t && titles.has(t)) errors.push(`${label}: duplicate title.`);
     titles.add(t);
-    const own = `${norm(b?.title)} ${norm(b?.theme)}`;
+    const own = `${norm(b?.title)} ${norm(b?.theme)} ${norm(b?.ui_theme?.shop_title)} ${norm(b?.ui_theme?.mascot)}`;
     for (const name of chartedNames) {
       if (own.includes(name)) errors.push(`${label}: reuses the name of a real game ("${name}"). Briefs must be original.`);
     }
@@ -115,6 +128,7 @@ export function validateBriefs(draft, context) {
           ...(e?.mechanic ? { mechanic: e.mechanic } : {}),
         };
       }),
+      ui_theme: Object.fromEntries(UI_FIELDS.map((f) => [f, String(b?.ui_theme?.[f] ?? '').trim()])),
       status: 'pending',
     };
   });

@@ -1,6 +1,6 @@
 # At home: what Kayden needs to do
 
-Checkpoints 2–6, 8, 10 and 12 (everything Claude can do) are written and pass 66 offline tests. They haven't touched your real
+Checkpoints 2–6, 8, 10 and 12 (everything Claude can do) are written and pass 71 offline tests. They haven't touched your real
 Supabase or Roblox yet, because that needs checkpoint 1 done on your computer.
 This should take about 20–30 minutes. Everything here is free.
 
@@ -18,7 +18,7 @@ You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
    npm install
    npm test
    ```
-   `npm test` should end with `# pass 66` and `# fail 0`. If it does, the code arrived safely.
+   `npm test` should end with `# pass 71` and `# fail 0`. If it does, the code arrived safely.
 4. **Make the Supabase project.** On supabase.com, create a new project called `slop-factory`
    on your existing account, on the free plan. Save the database password somewhere safe.
    - Heads-up: the free plan allows 2 active projects. If you already have 2, pause one
@@ -37,10 +37,27 @@ You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
    ```
    Fill in `SUPABASE_URL=` and `SUPABASE_SERVICE_KEY=`, then save. `.gitignore` already keeps it
    out of GitHub.
-8. **Install Claude Code** and sign in with your Pro account. In PowerShell, run
+8. **Make the Roblox Open Cloud key** (for uploading the games' pixel-art icons and thumbnails).
+   The key must belong to the **Slop Factory Games group**, not to your own account. A personal
+   key can't upload to the group, and a key can't be moved later.
+   - **Your sister (the group owner)** either makes the key herself, or first goes to the group's
+     **Configure** page, **Roles**, and turns on **Create group API keys** for your admin role.
+   - Then go to create.roblox.com, switch the creator at the top of the Creator Dashboard to
+     **Slop Factory Games**, open the **API Keys** page, and click **Create API Key**.
+     Name it `SLOP_FACTORY_ASSETS`.
+   - Under **Access Permissions** add **Assets API** with **Read** and **Write**. Nothing else.
+   - If it asks for allowed IP addresses, add your home IP (search "what is my IP"). If your IP
+     changes a lot, `0.0.0.0/0` allows any address. That's less safe (anyone with the key
+     could upload to the group), so only use it if you have to, and keep the key secret.
+   - Click **Save & Generate Key** and copy it straight away. It's only shown once.
+   - Put it in `.env` as `ROBLOX_OPEN_CLOUD_KEY=`, and the group's number (from its URL,
+     `roblox.com/communities/<number>/...`) as `ROBLOX_GROUP_ID=`.
+   - Like the Supabase key: never paste it into chats or GitHub. It's free. Uploaded images
+     go through Roblox moderation before they show up.
+9. **Install Claude Code** and sign in with your Pro account. In PowerShell, run
    `echo $env:ANTHROPIC_API_KEY`. It should print nothing. If it prints a key, remove it
    (Windows: Settings, then Environment Variables), or Claude Code would bill the API instead of Pro.
-9. **Hand back to Claude.** Open Claude Code in the `slop-factory` folder and say:
+10. **Hand back to Claude.** Open Claude Code in the `slop-factory` folder and say:
    > checkpoint 1 done. Checkpoints 2–6, 8, 10 and 12 were built ahead offline; read docs/checkpoints.md and run the live checks.
 
 ## What Claude Code will do next (you just watch)
