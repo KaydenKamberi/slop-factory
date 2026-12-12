@@ -105,7 +105,7 @@ The build aims at one finished pilot (the leech collector) before any automation
 
 | # | Checkpoint | Who | What happens | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Set up tools and accounts | Kayden | Blender, FFmpeg, Python 3.11, Pixabay account; claim @SurviveThisJob on YouTube and TikTok; upgrade to Max; link a Console organization for API credits, create a key with a spending cap, save it as `SHORTS_API_KEY` in `.env` | Tools and Pixabay done Dec 12; handles, Max and API key to do |
+| 1 | Set up tools and accounts | Kayden | Blender, FFmpeg, Python 3.11, Pixabay account; claim @SurviveThisJob on YouTube and TikTok; upgrade to Max; link a Console organization for API credits, create a key with a spending cap, save it as `SHORTS_API_KEY` in `.env` | Tools, Pixabay and @SurviveThisJob handles done Dec 12; Max and API key to do |
 | 2 | Test render | Claude | A 5-second foggy marsh shot in Eevee, 720×1280, 24 fps, rendered headless on the laptop; reports seconds per frame | Not started |
 | 3 | District 3 tables | Claude, then Kayden | `episodes` with a status column, `assets`, `episode_files`; reuse `handoffs`. Kayden runs the SQL in Supabase | Not started |
 | 4 | Job Scout | Claude | `brief.json` with a source for every fact, on API credits; tested on 3 jobs | Not started |
