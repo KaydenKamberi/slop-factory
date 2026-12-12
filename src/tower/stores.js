@@ -1,14 +1,51 @@
 // Where the Tower gets its data. supabaseStore is the real one; memoryStore powers
 // the tests and `npm run tower -- --demo` (no accounts needed).
 
+// District 1's factories, in order. `stage`: live = built and running, started = partly
+// built, planned = not built yet. `job` is the one-liner shown when you hover it on the map.
 export const FACTORIES = [
-  { id: 'idea', name: 'Idea factory' },
-  { id: 'template_depot', name: 'Template depot' },
-  { id: 'build', name: 'Build factory' },
-  { id: 'art', name: 'Art factory' },
-  { id: 'qa', name: 'QA factory' },
-  { id: 'publish', name: 'Publish factory' },
-  { id: 'analytics', name: 'Analytics factory' },
+  {
+    id: 'idea', num: 1, name: 'Idea factory', stage: 'live',
+    job: 'Watches Roblox for rising games and writes game ideas for you to approve.',
+    about: 'Every day at 5pm it scans the Roblox charts, spots rising games and spreading mechanics, and writes the daily note. Every Sunday at 5:30pm it turns the week of notes into 3–5 game briefs and sends them to the Tower for your approval.',
+    hands: 'Approved briefs go to the Template depot and the Build factory.',
+  },
+  {
+    id: 'template_depot', num: 2, name: 'Template depot', stage: 'started',
+    job: 'Keeps the ready-made game parts every new game starts from.',
+    about: 'Stores the reusable pieces: leaderstats, click-to-gain, the standard shop with top-ups, and the house UI kit. Each new game copies the parts its brief asks for.',
+    hands: 'Hands a starter kit to the Build factory.',
+  },
+  {
+    id: 'build', num: 3, name: 'Build factory', stage: 'planned',
+    job: 'Turns an approved brief into a playable Roblox game.',
+    about: 'Writes the game scripts as files in GitHub (synced with Rojo) and uses Roblox Studio for the map, models and UI layout.',
+    hands: 'Sends finished builds to the Art and QA factories.',
+  },
+  {
+    id: 'art', num: 4, name: 'Art factory', stage: 'planned',
+    job: 'Builds the models and pixel-art icons for each game.',
+    about: 'Builds in-game models from Roblox parts and makes the pixel-art UI icons. You make the game icon and thumbnails in Gemini.',
+    hands: 'Hands models and icons back to the build.',
+  },
+  {
+    id: 'qa', num: 5, name: 'QA factory', stage: 'planned',
+    job: 'Playtests each game and sends bugs back to be fixed.',
+    about: 'Playtests every build and checks that currency, purchases, the shop and rewards all work before anything goes live.',
+    hands: 'Passes clean builds to the Publish factory.',
+  },
+  {
+    id: 'publish', num: 6, name: 'Publish factory', stage: 'planned',
+    job: 'Puts each game live under Slop Factory Games.',
+    about: 'Uploads icons and thumbnails, sets up the game page and publishes under the Slop Factory Games group. Needs the group and its Roblox key first.',
+    hands: 'Tells the Analytics factory a new game is live.',
+  },
+  {
+    id: 'analytics', num: 7, name: 'Analytics factory', stage: 'planned',
+    job: 'Tracks how each game does after launch.',
+    about: 'Follows players, retention and Robux for every live game, and feeds what works back to the Idea factory.',
+    hands: 'Feeds results back to the Idea factory.',
+  },
 ];
 
 const DECISIONS = ['approved', 'rejected'];

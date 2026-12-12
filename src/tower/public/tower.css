@@ -14,21 +14,53 @@
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); overflow: hidden; }
 
 #map {
-  position: absolute;
+  position: fixed;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   display: block;
 }
-#map.over-tower { cursor: pointer; }
-
-#tower-hit {
+#map.pointer { cursor: pointer; }
+#map, #hotspots { transition: transform .3s steps(8); }
+#hotspots { position: fixed; inset: 0; pointer-events: none; }
+.hotspot {
   position: absolute;
   background: transparent;
   border: 0;
   padding: 0;
   cursor: pointer;
+  pointer-events: none; /* the mouse is handled on the map; these are for the keyboard */
 }
-#tower-hit:focus-visible { outline: 2px dashed var(--hazard); outline-offset: 2px; }
+.hotspot:focus-visible { outline: 2px dashed var(--hazard); outline-offset: 2px; }
+
+/* hover label over the Tower and the factories */
+#tip {
+  position: fixed;
+  z-index: 50;
+  max-width: 260px;
+  padding: 8px 10px;
+  background: #161616;
+  border: 2px solid #000;
+  box-shadow: 0 0 0 1px var(--line), 4px 4px 0 rgba(0, 0, 0, .6);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+#tip[hidden] { display: none; }
+#tip strong { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #eee; }
+#tip .tip-line { color: var(--dim); line-height: 1.4; }
+.tip-status::before, .status-line .dot { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; background: var(--dim); }
+.tip-status { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+.working::before, .status-line.working .dot { background: #d6d6d6; }
+.waiting, .status-line.waiting { color: var(--hazard); }
+.waiting::before, .status-line.waiting .dot { background: var(--hazard); }
+.idle { color: var(--text); }
+.planned, .started { color: var(--dim); }
+.started::before, .status-line.started .dot { background: #6e6e6e; }
+.planned::before, .status-line.planned .dot { background: transparent; box-shadow: inset 0 0 0 1px var(--dim); }
+.status-line { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+.status-line .dot { content: none; }
 
 #panel {
   position: absolute;
@@ -43,6 +75,14 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
   flex-direction: column;
 }
 #panel.open { transform: none; }
+#panel.peek { box-shadow: -12px 0 40px rgba(0, 0, 0, .5); }
+#pin-hint {
+  background: #2a2410; color: var(--hazard); border: 0; border-bottom: 1px solid #000;
+  font: inherit; font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 7px 20px; text-align: left; cursor: pointer;
+}
+#pin-hint[hidden], .tabs[hidden] { display: none; }
+#panel { z-index: 40; }
 
 .panel-head {
   display: flex; justify-content: space-between; align-items: flex-start;
@@ -110,6 +150,10 @@ textarea { width: 100%; min-height: 44px; background: #141414; color: var(--text
 .bar span { display: block; height: 100%; background: #9a9a9a; }
 .bar span.hot { background: var(--hazard); }
 
+.linklike { background: none; border: 0; padding: 0; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.linklike:hover { text-decoration-color: var(--text); }
+.btn.back { margin-top: 14px; background: #2b2b2b; color: var(--text); border-color: var(--line); }
+
 .error { color: #fff; background: var(--alert); padding: 8px 10px; font-size: 12px; margin-bottom: 12px; }
 
-@media (prefers-reduced-motion: reduce) { #panel { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #panel, #map, #hotspots { transition: none; } }
