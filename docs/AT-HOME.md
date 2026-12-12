@@ -1,6 +1,6 @@
 # At home: what Kayden needs to do
 
-Checkpoints 2–6, 8, 10 and 12 (everything Claude can do) are written and pass 71 offline tests. They haven't touched your real
+Checkpoints 2–6, 8, 10 and 12 (everything Claude can do) are written and pass 78 offline tests. They haven't touched your real
 Supabase or Roblox yet, because that needs checkpoint 1 done on your computer.
 This should take about 20–30 minutes. Everything here is free.
 
@@ -18,7 +18,7 @@ You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
    npm install
    npm test
    ```
-   `npm test` should end with `# pass 71` and `# fail 0`. If it does, the code arrived safely.
+   `npm test` should end with `# pass 78` and `# fail 0`. If it does, the code arrived safely.
 4. **Make the Supabase project.** On supabase.com, create a new project called `slop-factory`
    on your existing account, on the free plan. Save the database password somewhere safe.
    - Heads-up: the free plan allows 2 active projects. If you already have 2, pause one
@@ -54,10 +54,25 @@ You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
      `roblox.com/communities/<number>/...`) as `ROBLOX_GROUP_ID=`.
    - Like the Supabase key: never paste it into chats or GitHub. It's free. Uploaded images
      go through Roblox moderation before they show up.
-9. **Install Claude Code** and sign in with your Pro account. In PowerShell, run
+9. **Put the Tower online with Vercel** (so you can open it on your phone or any computer).
+   - Pick a **Tower password**: 12+ characters, like a short sentence. Save it somewhere safe.
+   - On vercel.com, click **Add New**, then **Project**, and import `KaydenKamberi/slop-factory`.
+     If it isn't listed, click **Adjust GitHub App Permissions** and give Vercel that repo.
+   - **Framework Preset: Other.** Leave the build settings alone (`vercel.json` handles them).
+   - Under **Environment Variables**, add exactly these three:
+     `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (same values as your `.env`), and `TOWER_PASSWORD`.
+     Don't add the Roblox key or any Anthropic key; the Tower doesn't need them.
+   - Click **Deploy**. When it's done, open the `…vercel.app` link and sign in with the
+     password. On your phone, use **Share**, then **Add to Home Screen** to get an app icon.
+   - It redeploys by itself whenever `main` changes on GitHub. Without the password set,
+     the site stays locked and says so.
+   - Free on Vercel's Hobby plan, which is meant for personal, non-commercial projects.
+     The Tower is your private dashboard, but if Vercel ever says your use counts as
+     commercial, the options are Pro ($20/month) or a free private link through Tailscale.
+10. **Install Claude Code** and sign in with your Pro account. In PowerShell, run
    `echo $env:ANTHROPIC_API_KEY`. It should print nothing. If it prints a key, remove it
    (Windows: Settings, then Environment Variables), or Claude Code would bill the API instead of Pro.
-10. **Hand back to Claude.** Open Claude Code in the `slop-factory` folder and say:
+11. **Hand back to Claude.** Open Claude Code in the `slop-factory` folder and say:
    > checkpoint 1 done. Checkpoints 2–6, 8, 10 and 12 were built ahead offline; read docs/checkpoints.md and run the live checks.
 
 ## What Claude Code will do next (you just watch)
@@ -71,7 +86,7 @@ You already made the GitHub repo (KaydenKamberi/slop-factory). Here's the rest:
 | Checkpoint 5 live | `npm run trends` | Top games now; "rising" needs a 2nd collect about 24h later |
 | Checkpoint 6 live | `npm run scan` | A short daily note printed and saved to `daily_notes` |
 | Checkpoint 12 live | `npm run schedule:install`, then `npm run schedule:run -- daily` | Two tasks under "SlopFactory" in Task Scheduler; a new line in `logs/daily-scan.log` |
-| Checkpoint 10 live | `npm run tower` | The HQ map at http://127.0.0.1:4321 with today's note in the Tower |
+| Checkpoint 10 live | `npm run tower`, then your Vercel link | The HQ map at http://127.0.0.1:4321 and on your `…vercel.app` link (after signing in), with today's note in the Tower |
 
 **One thing only you can do:** after `npm run collect`, open 2–3 of the printed roblox.com
 links and check the player counts are roughly the same (they change by the minute, so
@@ -93,7 +108,7 @@ what's **missing**. Claude tunes the rules from that.
 After that they arrive every Sunday at 5:30pm. Would you build any of them? Tell Claude Code
 what to change; the brief rules live in `src/briefs/prompt.js`.
 
-**11. Try the Tower.** `npm run tower`, click the Tower, and approve or reject a brief.
+**11. Try the Tower.** Open your Vercel link (or `npm run tower` on your PC), click the Tower, and approve or reject a brief.
 
 **13. Final sign-off.** After a few days of automatic runs (`npm run schedule:status` shows
 the last results), approve the first brief. That becomes game 1.
