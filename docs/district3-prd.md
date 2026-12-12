@@ -27,7 +27,7 @@ District 3 follows the same rules as District 1 (Roblox) in `CLAUDE.md`, so noth
 
 | Existing piece | How District 3 uses it |
 | --- | --- |
-| Factories with a Manager | Eight factories, each a separate Claude Code run or plain script, one job each |
+| Factories with a Manager | Ten factories, each a separate Claude Code run, API call or plain script, one job each |
 | `handoffs` table in Supabase | Each factory reads its input and writes a short handoff for the next one |
 | The Tower | New "Shorts" tab: approve scripts, watch final cuts, download ready-to-post packages |
 | `claude -p` on the plan, no `ANTHROPIC_API_KEY` | Same: creative steps bill the Max plan, never the API |
@@ -81,9 +81,9 @@ Everything below is free except the Max plan. Two accounts are new: Pixabay (mus
 | --- | --- | --- | --- |
 | All | Supabase (already set up): add the District 3 tables | Free tier | Rows only, no video files |
 | All | Claude Code on the Max plan, signed in, no `ANTHROPIC_API_KEY` | $100/month | Same rule as District 1 |
-| 1 Job Scout | Claude Code's built-in web search | Included | Saves source links with each fact |
+| 1 Job Scout | Claude API with web search, on the Max plan's API credits | Included | Saves source links with each fact |
 | 3 Voice Booth | Python 3.11, Kokoro (local text-to-speech), faster-whisper (word timing) | Free, open source | Runs on your PC; no voice service account needed |
-| 5 Asset Vault, 6 Render | Blender 4.x, run headless from the command line | Free | Runs on the laptop overnight; Three.js is the fallback if it's too slow |
+| 5 Asset Vault, 6 Render | Blender 5.3 (installed Dec 12), run headless from the command line | Free | Runs on the laptop overnight; Three.js is the fallback if it's too slow |
 | 7 Assembly Line | FFmpeg on your PATH | Free | Burns in captions, mixes audio |
 | 7 Assembly Line | Pixabay music and sound effects, downloaded into `depot/audio/` | Free | Keep the license page for each track |
 | 9 Posting Dock | Nothing for version 1 | Free | You post from your phone |
@@ -123,7 +123,7 @@ The build aims at one finished pilot (the leech collector) before any automation
 
 **Risks.**
 
-- **The 3D looks cheap.** Checkpoint 12 decides this before scaling. A crunchy low-poly, foggy style hides a lot.
+- **The 3D looks cheap.** Checkpoint 13 decides this before scaling. A crunchy low-poly, foggy style hides a lot.
 - **Usage burn while building assets.** The starter kit is the most expensive step. Reuse comes first: the same peasant model gets new clothes, not a rebuild.
 - **The voice sounds robotic.** Kokoro can be swapped for a paid voice later without touching any other factory.
 - **Wrong history.** Job Scout must save a source for every fact; QA fails any script line with no source behind it.
@@ -131,7 +131,7 @@ The build aims at one finished pilot (the leech collector) before any automation
 
 **Open questions.**
 
-- [ ] Where to free 30 GB on the laptop, or which external drive to use?
+- [ ] Decided Dec 12: storage solved, about 100 GB free on the laptop.
 - [ ] Decided Dec 12: handle @SurviveThisJob on YouTube and TikTok.
 - [ ] Decided Dec 12: 3 a day. Confirm after the first week's real usage numbers.
 - [ ] Decided Dec 12: Job Scout and Script Station run on the Max plan's API credits.
