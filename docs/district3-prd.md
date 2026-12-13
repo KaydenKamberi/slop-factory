@@ -121,7 +121,7 @@ The build aims at one finished pilot (the leech collector) before any automation
 | 14 | Posting Dock + overnight schedule | Claude, then Kayden | Task Scheduler renders 3 a day; packages wait on the Tower. Kayden keeps the laptop plugged in with sleep off | Not started |
 | 15 | Scoreboard | Claude, then Kayden | Later: YouTube stats feed back into Job Scout. Kayden creates a Google Cloud project | Not started |
 
-**After the pilot: long-form compilations (decided Dec 12).** A later checkpoint adds a Compilation Desk that stitches 8 to 12 finished episodes into an 8 to 10 minute video, such as "Worst Jobs in History, Ranked". It adds a new intro, short narrated links between episodes and a ranking, so it is a new video, not a re-upload. Long videos pay far more per view than Shorts and reuse clips that already exist. Recommended home: the same @SurviveThisJob channel, so subscribers and watch time stack; Kayden to confirm.
+**After the pilot: long-form compilations (decided Dec 12).** A later checkpoint adds a Compilation Desk that stitches 8 to 12 finished episodes into an 8 to 10 minute video, such as "Worst Jobs in History, Ranked". It adds a new intro, short narrated links between episodes and a ranking, so it is a new video, not a re-upload. Long videos pay far more per view than Shorts and reuse clips that already exist. They post on the same @SurviveThisJob channel, so subscribers and watch time stack (confirmed Dec 12).
 
 **Risks.**
 
