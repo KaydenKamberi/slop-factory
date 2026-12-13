@@ -6,7 +6,7 @@ Dec 12, 2026 · @Kayden
 
 ## Overview
 
-District 3 turns one job idea into a finished, captioned 3D Short for YouTube Shorts and TikTok, with Kayden approving twice: once on the script and once on the final cut. The first series is **Would You Survive This Job?**: real, weird historical jobs told in second person in about 45 seconds, ending on a question. The village series is backlogged.
+District 3 turns one job idea into a finished, captioned 3D Short for YouTube Shorts and TikTok, with Kayden approving twice: once on the script and once on the final cut. The first series is **Would You Survive This Job?**: real, weird historical jobs told in second person in 60 to 70 seconds, ending on a question. Episodes run past one minute so they qualify for TikTok's Creator Rewards, which only pays for videos at least 1 minute long (decided Dec 12). The village series is backlogged.
 
 **Budget.** About $100 a month, all of it on the Claude Max plan. Every other tool must be free: Blender, FFmpeg, a local text-to-speech model, Supabase's free tier, and free music and sound-effect libraries.
 
@@ -18,7 +18,7 @@ District 3 turns one job idea into a finished, captioned 3D Short for YouTube Sh
 **Success measures.**
 
 - Pilot: the leech collector episode is finished end to end and Kayden would post it.
-- Target pace: 3 episodes a day (21 a week), rendered overnight in about 3 to 4.5 hours. This holds only if each episode costs under about 4% of the weekly Max limit, so the pace ramps up as the asset library grows.
+- Target pace: 3 episodes a day (21 a week), rendered overnight in about 4.5 to 6 hours. This holds only if each episode costs under about 4% of the weekly Max limit, so the pace ramps up as the asset library grows.
 - Month 2: 10 or more episodes posted, with view stats tracked per episode.
 
 ## How it fits Slop Factory HQ
@@ -45,7 +45,7 @@ The district has nine factories plus a later tenth. Four call Claude on every ep
 | # | Factory | Job | Uses Claude | Output |
 | --- | --- | --- | --- | --- |
 | 1 | Job Scout (new) | Picks the next job, researches it, keeps the facts with their sources | Yes, with web search | `brief.json`: job, era, hook angle, 5+ sourced facts |
-| 2 | Script Station | Writes the 40 to 55 second script in the fixed series template | Yes | `script.json`: lines, on-screen text, title, caption, hashtags |
+| 2 | Script Station | Writes the 60 to 70 second script in the fixed series template | Yes | `script.json`: lines, on-screen text, title, caption, hashtags |
 | 3 | Voice Booth | Reads the script aloud, then times every word | No | `voice.wav` + `words.json` (start and end of each word) |
 | 4 | Storyboard Desk (new) | Matches each line to a shot, timed to the voice, using vault assets | Yes | `shots.json`: shot list with camera, assets, start and end times |
 | 5 | Asset Vault | Stores reusable characters, props and sets; builds missing ones | Only for new assets | `.blend` files in `depot/assets/` + a catalog table |
@@ -96,7 +96,7 @@ Everything below is free except the Max plan. Two accounts are new: Pixabay (mus
 **Kayden's laptop.** Intel Core Ultra 5 225U, 16 GB RAM, built-in Intel Graphics, 238 GB storage with about 100 GB free (cleared Dec 12).
 
 - **Free space is solved.** Blender, the voice and timing models, music and renders need roughly 10 to 15 GB working room. 100 GB covers that with room for months of episodes.
-- **Rendering uses Blender Eevee (decided Dec 12).** Kayden chose Eevee for its quality and will render overnight, plugged in with sleep off. Expect about 1 to 1.5 hours per episode. Three.js stays the fallback only if checkpoint 2's test shot is far slower than that.
+- **Rendering uses Blender Eevee (decided Dec 12).** Kayden chose Eevee for its quality and will render overnight, plugged in with sleep off. Expect about 1.5 to 2 hours per 60 to 70 second episode. Three.js stays the fallback only if checkpoint 2's test shot is far slower than that.
 - **Voice runs fine on the processor.** Kokoro and faster-whisper don't need a graphics card.
 
 ## Build order, risks and open questions
@@ -120,6 +120,8 @@ The build aims at one finished pilot (the leech collector) before any automation
 | 13 | Pilot review | Kayden | Watch the leech collector episode and decide whether the look works | Not started |
 | 14 | Posting Dock + overnight schedule | Claude, then Kayden | Task Scheduler renders 3 a day; packages wait on the Tower. Kayden keeps the laptop plugged in with sleep off | Not started |
 | 15 | Scoreboard | Claude, then Kayden | Later: YouTube stats feed back into Job Scout. Kayden creates a Google Cloud project | Not started |
+
+**After the pilot: long-form compilations (decided Dec 12).** A later checkpoint adds a Compilation Desk that stitches 8 to 12 finished episodes into an 8 to 10 minute video, such as "Worst Jobs in History, Ranked". It adds a new intro, short narrated links between episodes and a ranking, so it is a new video, not a re-upload. Long videos pay far more per view than Shorts and reuse clips that already exist. Recommended home: the same @SurviveThisJob channel, so subscribers and watch time stack; Kayden to confirm.
 
 **Risks.**
 
